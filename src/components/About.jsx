@@ -54,7 +54,7 @@ const About = () => {
         <div className="container mx-auto mt-10 flex flex-col lg:flex-row gap-10 px-5">
           {/* Paragraph */}
           <div className="lg:w-1/2 text-xl leading-relaxed">
-            <p> I'm Yonatan, a Backend Developer passionate about architecting robust, scalable systems and writing clean, maintainable code. With a strong foundation in server-side development, I specialize in building secure APIs, optimizing database performance, and crafting efficient business logic that powers seamless digital experiences. </p>
+            <p> I’m Yonatan, a full-stack developer who enjoys turning ideas into useful, reliable applications. I build responsive interfaces with React and develop the APIs and business logic behind them with Laravel. My work spans e-commerce and healthcare, with a focus on creating products that are straightforward to use and maintain. </p>
           </div>
 
           {/* Skills */}
