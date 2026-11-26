@@ -7,6 +7,8 @@ import AspImage from '../assets/asp-net-core.png'
 import SQLServerImage from '../assets/sql-server.png'
 import PostgreImage from '../assets/postgre.png'
 import LinuxImage from '../assets/linux.png'
+import JSImage from '../assets/js.png'
+import TailwindImage from '../assets/tailwind.png'
 
 const About = () => {
   const sectionRef = useRef(null)
@@ -15,8 +17,8 @@ const About = () => {
   const skills = [
     { name: 'Laravel', img: LaravelImage },
     { name: 'MySQL', img: MysqlImage },
-    { name: 'ASP.NET Core', img: AspImage },
-    { name: 'SQL Server', img: SQLServerImage },
+    { name: 'JavaScript', img: JSImage },
+    { name: 'Tailwind', img: TailwindImage },
     { name: 'PostgreSQL', img: PostgreImage },
     { name: 'Git', img: GitImage },
     { name: 'Linux', img: LinuxImage },
