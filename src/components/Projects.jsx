@@ -2,13 +2,20 @@ import { useEffect, useRef, useState } from "react"
 import ProjectInfo from './ProjectInfo'
 import TahurImage from '../assets/tahur.png'
 import DrznImage from '../assets/drzn.png'
-import HMTImage from '../assets/hmt.png'
+import ShabakaImage from '../assets/shabaka.png'
 
 const Projects = () => {
   const sectionRef = useRef(null)
   const [visible, setVisible] = useState(false)
 
   const projects = [
+    {
+      title: 'Shabaka',
+      desc: 'A full-stack B2B e-commerce platform designed for selling networking and telecommunications equipment to businesses and organizations.',
+      live: 'https://shabaka-frontend.pages.dev/',
+      git: 'https://github.com/Yoni190/shabaka-backend',
+      img: ShabakaImage
+    },
     {
       title: 'Tahur',
       desc: 'A telehealth application serving patients throughout Saudi Arabia, offering convenient access to medical consultations from anywhere. Users can discover doctors across various specialties, check real-time availability, schedule appointments, and receive care through secure digital consultations without visiting a clinic.',
@@ -20,13 +27,6 @@ const Projects = () => {
       desc: 'An e-commerce website serving customers in Riyadh, offering a wide range of products online. Users can browse categories, view product details, add items to their cart, and complete purchases through a secure checkout process.',
       live: "https://drzn.sa",
       img: DrznImage
-    },
-    {
-      title: 'Home Maintenance Tracker',
-      desc: 'A full-stack web application that helps homeowners organize recurring maintenance tasks, organize them into categories, track recurring schedules, and upgrade to a premium plan for unlimited usage.',
-      live: 'https://home-maintenance-tracker-ui.vercel.app/',
-      git: 'https://github.com/Yoni190/home-maintenance-tracker',
-      img: HMTImage
     }
   ]
 
