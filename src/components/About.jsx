@@ -8,7 +8,7 @@ import LinuxImage from '../assets/linux.png'
 import JSImage from '../assets/js.png'
 import TailwindImage from '../assets/tailwind.png'
 
-const About = () => {
+const About = ({ t }) => {
   const sectionRef = useRef(null)
   const [visible, setVisible] = useState(false)
 
@@ -49,12 +49,12 @@ const About = () => {
           ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}
         `}
       >
-        <h2 className="text-4xl text-center font-bold">About</h2>
+        <h2 className="text-4xl text-center font-bold">{t('about')}</h2>
 
         <div className="container mx-auto mt-10 flex flex-col lg:flex-row gap-10 px-5">
           {/* Paragraph */}
           <div className="lg:w-1/2 text-xl leading-relaxed">
-            <p> I’m Yonatan, a full-stack developer who enjoys turning ideas into useful, reliable applications. I build responsive interfaces with React and develop the APIs and business logic behind them with Laravel. My work spans e-commerce and healthcare, with a focus on creating products that are straightforward to use and maintain. </p>
+            <p>{t('aboutText')}</p>
           </div>
 
           {/* Skills */}

@@ -4,27 +4,27 @@ import TahurImage from '../assets/tahur.png'
 import DrznImage from '../assets/drzn.png'
 import ShabakaImage from '../assets/shabaka.png'
 
-const Projects = () => {
+const Projects = ({ t }) => {
   const sectionRef = useRef(null)
   const [visible, setVisible] = useState(false)
 
   const projects = [
     {
       title: 'Shabaka',
-      desc: 'A full-stack B2B e-commerce platform designed for selling networking and telecommunications equipment to businesses and organizations.',
+      desc: t('shabakaDesc'),
       live: 'https://shabaka-frontend.pages.dev/',
       git: 'https://github.com/Yoni190/shabaka-backend',
       img: ShabakaImage
     },
     {
       title: 'Tahur',
-      desc: 'A telehealth application serving patients throughout Saudi Arabia, offering convenient access to medical consultations from anywhere. Users can discover doctors across various specialties, check real-time availability, schedule appointments, and receive care through secure digital consultations without visiting a clinic.',
+      desc: t('tahurDesc'),
       live: "https://play.google.com/store/apps/details?id=com.tahur.tahurapp",
       img: TahurImage
     },
     {
       title: 'Drzn',
-      desc: 'An e-commerce website serving customers in Riyadh, offering a wide range of products online. Users can browse categories, view product details, add items to their cart, and complete purchases through a secure checkout process.',
+      desc: t('drznDesc'),
       live: "https://drzn.sa",
       img: DrznImage
     }
@@ -54,7 +54,7 @@ const Projects = () => {
         `}
       >
         <h2 className="text-4xl text-center font-bold mb-10">
-          Projects
+          {t('projects')}
         </h2>
 
         {projects.map((project, index) => (
@@ -66,6 +66,7 @@ const Projects = () => {
             style={{ transitionDelay: `${index * 120}ms` }}
           >
             <ProjectInfo
+              t={t}
               title={project.title}
               desc={project.desc}
               live={project.live}

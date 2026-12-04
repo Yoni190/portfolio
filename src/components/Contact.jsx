@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 
-const Contact = () => {
+const Contact = ({ t, language }) => {
   const sectionRef = useRef(null)
+  const formRef = useRef(null)
   const [visible, setVisible] = useState(false)
 
   const [formData, setFormData] = useState({
@@ -15,6 +16,7 @@ const Contact = () => {
   const [statusType, setStatusType] = useState('')
 
   const handleChange = (e) => {
+    e.target.setCustomValidity('')
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -33,19 +35,28 @@ const Contact = () => {
       .then(() => {
         emailjs.send(serviceId, autoReplyId, formData, publicKey)
           .then(() => {
-            setStatusMessage('Message sent successfully!')
+            setStatusMessage('success')
             setStatusType('success')
             setFormData({ name: '', email: '', message: '' })
           })
           .catch(() => {
-            setStatusMessage('Failed to send confirmation email.')
+            setStatusMessage('confirmationError')
             setStatusType('error')
           })
       })
       .catch(() => {
-        setStatusMessage('Failed to send message. Please try again.')
+        setStatusMessage('sendError')
         setStatusType('error')
       })
+  }
+
+  useEffect(() => {
+    formRef.current?.querySelectorAll('input, textarea').forEach((field) => field.setCustomValidity(''))
+  }, [language])
+
+  const handleInvalid = (e) => {
+    const field = e.target
+    field.setCustomValidity(field.validity.valueMissing ? t('required') : t('invalidEmail'))
   }
 
   useEffect(() => {
@@ -72,23 +83,24 @@ const Contact = () => {
         `}
       >
         <h2 className="text-3xl md:text-4xl text-center font-bold">
-          Contact
+          {t('contact')}
         </h2>
 
         <p className="text-center text-lg md:text-xl mt-4 px-4">
-          Have a question or want to work together?
-          <span className="hidden md:inline"><br /></span>{' '}
-          Leave your details and I'll get back to you as soon as possible.
+          {t('contactIntro')}
         </p>
 
         <form
+          ref={formRef}
           onSubmit={handleSubmit}
+          onInvalid={handleInvalid}
           className="flex flex-col w-full md:w-2/3 lg:w-1/2 xl:w-1/3 mx-auto gap-3 mt-6"
         >
           <input
             type="text"
             name="name"
-            placeholder="Name"
+            placeholder={t('name')}
+            aria-label={t('name')}
             value={formData.name}
             onChange={handleChange}
             className="border border-gray-600 bg-gray-900 text-white p-3 rounded
@@ -98,8 +110,10 @@ const Contact = () => {
 
           <input
             type="email"
+            dir="ltr"
             name="email"
-            placeholder="Email"
+            placeholder={t('email')}
+            aria-label={t('email')}
             value={formData.email}
             onChange={handleChange}
             className="border border-gray-600 bg-gray-900 text-white p-3 rounded
@@ -109,7 +123,8 @@ const Contact = () => {
 
           <textarea
             name="message"
-            placeholder="Message"
+            placeholder={t('message')}
+            aria-label={t('message')}
             value={formData.message}
             onChange={handleChange}
             rows="5"
@@ -126,7 +141,7 @@ const Contact = () => {
                   : 'text-red-500'
               }`}
             >
-              {statusMessage}
+              {t(statusMessage)}
             </p>
           )}
 
@@ -134,10 +149,10 @@ const Contact = () => {
             <button
               type="submit"
               className="underline decoration-blue-400 decoration-4
-                hover:bg-blue-400 hover:text-white
+                hover:bg-blue-400 hover:text-white [text-decoration-skip-ink:none]
                 transition duration-500 w-fit p-2 rounded"
             >
-              SUBMIT
+              {t('submit')}
             </button>
           </div>
         </form>
